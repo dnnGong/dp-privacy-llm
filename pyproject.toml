@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dp-privacy-llm"
+version = "0.1.0"
+description = "Differentially private LLM fine-tuning with LoRA, privacy-utility metrics, and attack evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Danni Gong" }
+]
+dependencies = [
+  "accelerate>=0.30.0",
+  "bitsandbytes>=0.43.0",
+  "datasets>=2.19.0",
+  "matplotlib>=3.8.0",
+  "numpy>=1.26.0",
+  "opacus>=1.4.0",
+  "peft>=0.11.0",
+  "pyyaml>=6.0.0",
+  "scikit-learn>=1.4.0",
+  "torch>=2.2.0",
+  "transformers>=4.41.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,30 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Hugging Face / model artifacts
+checkpoints/
+outputs/
+models/
+adapters/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Experiment outputs
+results/*.csv
+results/*.json
+results/*.png
+results/*.pdf
+!results/sample_results.md
+
+# Local caches
+.cache/
+wandb/
+mlruns/
+

@@ -1,0 +1,43 @@
+seed: 42
+model_id: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+dataset_id: mlabonne/know_medical_dialogue_v2
+dataset_split: train
+
+num_train_samples: 200
+num_val_samples: 100
+num_attack_non_member_samples: 100
+
+max_length: 128
+batch_size: 2
+epochs: 1
+learning_rate: 0.0002
+max_grad_norm: 1.0
+delta: 0.00001
+
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - v_proj
+
+quantization:
+  load_in_4bit: true
+  quant_type: nf4
+  use_double_quant: true
+
+experiments:
+  - name: Standard LoRA
+    use_dp: false
+    noise_multiplier: 0.0
+  - name: Weak Privacy
+    use_dp: true
+    noise_multiplier: 0.3
+  - name: Medium Privacy
+    use_dp: true
+    noise_multiplier: 0.8
+  - name: Strong Privacy
+    use_dp: true
+    noise_multiplier: 1.5
+
